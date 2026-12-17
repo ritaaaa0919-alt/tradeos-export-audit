@@ -1,109 +1,339 @@
-# TradeOS · 免费出口诊断（开源版）
+**An open-source export market assessment framework for manufacturers, export consultants, and international trade service providers.**
 
-*Open-source export fit audit — seven-step methodology, evidence gates and report templates for manufacturers and trade consultants.*
+TradeOS Export Audit helps evaluate whether a manufacturer is ready to enter a target export market — before investing in market development, certification, website localization, or customer acquisition.
 
-**工厂想把产品卖到海外，先验证哪个市场？**
+It combines a seven-step research methodology, evidence requirements, risk checks, and structured report templates.
 
-投入建站和获客前，先查清产品进这个市场要满足什么、先试哪个国家、手上的资料还缺什么。无论产品原产于中国、越南还是墨西哥，都可以沿用这套调研方法，按具体贸易路线重新查证。
-
-**[预约免费 30 分钟中文诊断](https://seotradeos.com/zh-hans/book/)** · 无需先建站或注册账号 · 1 个工作日内回复可预约时段 · [看一份建议推进的样例](examples/示例报告_不锈钢支架厂_建议推进.md#审计结论)
+**Start with the right market. Validate the evidence. Make decisions before committing resources.**
 
 ---
 
-**以下是给外贸顾问、代运营团队和想自己做外贸独立站的的仓库说明。工厂如果想和团队聊自己的产品，直接预约即可，不必读后面的安装步骤。**
+## For Manufacturers
 
-## 开源版提供什么
+Not sure which overseas market to enter first?
 
-本仓库是 TradeOS 免费诊断的开源版本。顾问可用它做接单前的尽调，复用问卷、调研底稿和报告模板，减少每单从零搭框架的时间。交付给客户的是一份带来源和下一步行动的中文 Markdown 报告。
+TradeOS offers a free 30-minute consultation in Chinese to help manufacturers identify potential export markets, understand key compliance requirements, and assess their next steps.
 
-- **让客户查得到判断依据。** 把市场推荐、风险和对应来源写进报告。
-- **把证据缺口变成可报价的任务。** 写明要补什么、找谁核实、补齐后能回答什么。
-- **明确专业核验的边界。** 在报告中标明需要报关、法务或认证机构确认的事项。
+**[Book a Free 30-Minute Chinese Consultation](https://seotradeos.com/zh-hans/book/)**
 
-开源版免费，无需 TradeOS 账号。联网检索和数据访问能力取决于你使用的 AI 工具。
+## What Is This Repository?
 
-> **当前覆盖（v0.2）**
->
-> **原产国基线** · 中国。Skill、主 Prompt 与手工模板均按贸易路线收集参数，中国是当前具备专用出口资料的基线。
->
-> **目的市场资料** · 美国和欧盟有专项检索指引。新加坡、马来西亚、泰国、菲律宾、越南和印度在虚构样例中有演示。公开仓库暂无可核实的端到端实单验证记录。加拿大、墨西哥和中东暂无专门的目的市场指引。
->
-> **品类基线** · 机械、化工、电子、家具、LED、汽配、五金、塑料。现有报告语言为中文。
->
-> **扩展方式** · 方法按「原产国 × 目的市场」使用。其他原产国可参考 [行业基线库](baselines/README.md) 补充当地资料，再按实际路线核验。公开版尚未验证其他原产国组合。
+This repository provides an open-source export audit framework for:
 
-## 用自己的产品试一次
+- Export consultants conducting preliminary market assessments.
+- International trade service providers evaluating client opportunities.
+- Manufacturers researching their export readiness.
+- Teams building structured, evidence-based export research workflows.
 
-### 三种用法
+It is designed to support decisions before a company commits significant resources to entering a new market.
 
-快速看结果用 Prompt，反复接单用 Skill，需要逐项控制取证和写作用手工流程。
+It is not an automated customs ruling, legal opinion, certification determination, or guarantee of commercial success.
 
-第一次使用可用客户简称，证书给出类型和适用范围即可。确认定位后，留意报告是否区分了企业自述、公开记录和待核实事项。把验证计划里的第一个动作交给实际负责人。
+## What You Can Do With It
 
-**① 直接用提示词，无需安装。** 打开[标准主 Prompt](prompts/export-audit-master-prompt.md)，把「完整 Prompt」代码块复制到能联网检索的 AI，再发送下面这段，把方括号替换成客户的情况。
+- Assess a manufacturer's export readiness.
+- Identify and compare potential destination markets.
+- Investigate HS classification and relevant trade costs.
+- Identify applicable regulations, standards, certifications, and import restrictions.
+- Research market demand, competitors, buyers, and search behavior.
+- Identify evidence gaps and unresolved risks.
+- Build a practical market-entry validation plan.
+- Generate a structured export audit report.
 
-> 我的客户做［产品］，原产国［　］，出口国或地区［若与原产国不同请填写］，材质和用途是［　］，月产能［　］，起订量［　］，可定制［　］，已有资质［　］，线上渠道［　］。客户想试的市场是［还没定也可以］，目前出口情况是［首次出口 / 已出口过，补充产品、市场、复购或退货情况］。请先复述你理解的产品和买家，问我还缺什么，等我确认后再调研。
+## Three Ways to Use It
 
-**② 安装为 Skill。** 在 GitHub 的 **Code** 菜单复制仓库地址克隆，或下载 ZIP 并解压。把含有 `SKILL.md`、`references/`、`templates/` 等内容的整个目录放到客户端的 skills 目录下，目录命名为 `export-fit-audit`。例如 Claude Code 可放在个人目录 `~/.claude/skills/export-fit-audit/`，确认其下一层就是 `SKILL.md`。[Claude Code 安装目录说明](https://code.claude.com/docs/en/skills)
+### 1. Use the Master Prompt
 
-安装后对 AI 说「用 export-fit-audit 帮我评估客户产品出口，先问我问题」。[查看 skill 定义](SKILL.md)
+Start with the master prompt to conduct an export audit using an AI assistant.
 
-**③ 手工出报告。** 依次填写[工厂问卷](templates/questionnaire-v1.md)和[调研数据表](templates/调研数据表.md)，按[报告大纲](templates/报告大纲.md)填写[输出模板](templates/报告输出模板.md)。生成 Markdown 后，在仓库根目录运行结构检查。来源能否支持结论，仍需逐条阅读原文。
+File: `prompts/export-audit-master-prompt.md`
+
+### 2. Use the Agent Skill
+
+Use the included `SKILL.md` as an agent skill in a compatible environment.
+
+File: `SKILL.md`
+
+For example, in Claude Code, the skill can be placed in:
+
+`~/.claude/skills/export-fit-audit/`
+
+Follow the installation and configuration requirements of your chosen agent environment.
+
+### 3. Conduct the Audit Manually
+
+The repository also includes structured materials for manual research and consulting workflows.
+
+| Resource | Purpose |
+|---|---|
+| `templates/questionnaire-v1.md` | Collect manufacturer information |
+| `templates/调研数据表.md` | Organize research findings |
+| `templates/报告大纲.md` | Structure the audit report |
+| `templates/报告输出模板.md` | Prepare the final report |
+| `references/00-evidence-gate.md` | Apply evidence and verification rules |
+| `references/02-research-playbook.md` | Follow the seven-step research process |
+
+The templates and sample reports are currently primarily in Chinese.
+
+## The Seven-Step Export Audit Framework
+
+The audit follows seven research stages.
+
+### Step 1. Company and Manufacturing Baseline
+
+Understand the manufacturer's actual capabilities:
+
+- Product categories and specifications.
+- Production capacity and lead times.
+- Cost structure and pricing.
+- Manufacturing processes and materials.
+- Existing export experience.
+- Certifications and supporting documents.
+- Supply chain and delivery capabilities.
+
+### Step 2. HS Classification and Export Costs
+
+Investigate:
+
+- Potential HS classification.
+- Applicable export duties and taxes.
+- Destination-country import tariffs.
+- Relevant trade agreements.
+- Customs requirements and classification uncertainties.
+
+HS classification must be verified against authoritative customs sources. AI-generated classifications should not be treated as legally binding determinations.
+
+### Step 3. Destination Market Demand
+
+Evaluate:
+
+- Import volumes and trade trends.
+- Market size and demand signals.
+- Relevant industry developments.
+- Import dependence and sourcing patterns.
+- Potential market opportunities.
+
+### Step 4. Trade Barriers and Market Risks
+
+Investigate:
+
+- Trade remedies and anti-dumping measures.
+- Sanctions and restricted-party considerations.
+- Import restrictions.
+- Regulatory barriers.
+- Other market-entry risks.
+
+### Step 5. Certifications and Technical Compliance
+
+Identify potentially applicable:
+
+- Mandatory standards.
+- Product certifications.
+- Testing requirements.
+- Labeling and documentation requirements.
+- Product-specific compliance obligations.
+
+Distinguish between confirmed requirements, potential requirements, and items requiring professional verification.
+
+### Step 6. Buyers, Competitors, and Search Demand
+
+Research:
+
+- Potential buyer profiles.
+- Competitor positioning.
+- Existing suppliers.
+- Product differentiation.
+- Buyer search behavior.
+- Relevant search keywords and demand signals.
+
+### Step 7. Market Evaluation and Validation Plan
+
+Synthesize the evidence into:
+
+- Market suitability assessment.
+- Key opportunities and risks.
+- Unresolved evidence gaps.
+- Resource and compliance requirements.
+- Recommended next steps.
+- A minimum viable market-validation plan.
+
+The framework does not force a market ranking when evidence is insufficient.
+
+## Evidence-Based Research
+
+A market recommendation is only as reliable as the evidence supporting it.
+
+TradeOS uses evidence levels from L1 to L4 to distinguish the quality and reliability of research findings.
+
+The audit framework emphasizes:
+
+- Traceable sources.
+- Clear evidence references.
+- Distinction between facts, estimates, and assumptions.
+- Explicit uncertainty.
+- Verification of critical compliance information.
+- Refusal to rank markets when the evidence does not support a reliable comparison.
+
+AI can accelerate research and report preparation. It cannot replace authoritative verification of regulations, certifications, customs classifications, or product specifications.
+
+See: `references/00-evidence-gate.md`
+
+## Sample Reports
+
+The repository includes three fictional sample cases to demonstrate different audit outcomes.
+
+1. `examples/示例报告_不锈钢支架厂_建议推进.md`
+2. `examples/示例报告_宠物食品软包装厂.md`
+3. `examples/示例报告_不适合出海案例.md`
+
+These examples demonstrate how the framework handles different manufacturing profiles, evidence gaps, market risks, and recommendations.
+
+**All sample cases are fictional. They are not verified client engagements or evidence of actual market-entry results.**
+
+## Report Validation
+
+A report structure validation script is included.
+
+Run:
 
 ```bash
-python3 scripts/check_report.py "你的报告.md"
+python3 scripts/check_report.py "your-report.md"
 ```
 
-## 七步调研与对应判断
+The script checks report structure and required sections. Passing the structural checks does not establish that the research findings are accurate or that the report is commercially or legally valid.
 
-| 七步调研 | 对应的业务判断 |
+## Current Scope and Limitations
+
+This repository is currently at **v0.2**.
+
+Please review the following limitations before using it in professional consulting or commercial decisions.
+
+| Area | Current Scope |
 |---|---|
-| ① 企业基线与产能成本采集 | 产能、起订量、成本和资质有何依据？问卷与画册是否一致？并判定工厂属「首次出口」还是「已有出口经验」。 |
-| ② HS 归类与出口税费核验 | 按实际出口地核对出口环节税费及适用减免，按目的市场税则核对 HS 细分与进口税费，并核实产品原产地认定。报价前请当地报关或合规代理复核。 |
-| ③ 目的市场贸易流量与需求规模 | 先打开哪个国家市场？排序依据是什么？**数据不足就如实说，并给候选方向 + 补证路径。** |
-| ④ 贸易救济、制裁、进口壁垒筛查 | 目的市场现行措施是否覆盖这一原产地、规格及交易条件？ |
-| ⑤ 准入认证、标准、标签合规核对 | 对照目的市场现行要求，现有文件覆盖哪些型号与用途，还需补什么？ |
-| ⑥ 搜索需求、竞品与买家格局评估 | 谁会买，用什么词找供应商，会比较哪些规格？ |
-| ⑦ 最小验证路径与可选打分 | 前 30 天找谁验证，观察到什么才值得追加投入？ |
+| Origin-country baseline | China |
+| Dedicated destination-market research guidance | United States and European Union |
+| Other markets | Singapore, Malaysia, Thailand, Philippines, Vietnam, and India are demonstrated in fictional examples |
+| Canada, Mexico, and Middle East | No dedicated market research guides currently available |
+| Industry baselines | Machinery, chemicals, electronics, furniture, LED, automotive parts, hardware, and plastics |
+| Report language | Primarily Chinese |
+| Verified client cases | No independently verifiable end-to-end client case records published in this repository |
 
-## 报告结构
+The framework can be adapted to other origin and destination markets, but users must independently verify local laws, trade measures, certification requirements, customs rules, and market data.
 
-按固定结构逐项核实，形成 **14 页中文报告**和一份[调研数据底稿](templates/调研数据表.md)。报告包括审计结论、企业画像、业务定位、HS 归类与出口税费、目标市场、认证与贸易风险、买家搜索与线上现状、30 天验证计划、数据来源和待核实事项。底稿记录来源、数据口径、检索日期与证据等级（L1–L4）。[查看完整大纲](templates/报告大纲.md)
+See: `docs/scope-and-limitations.md`
 
-TradeOS 的预约诊断由有工厂和外贸实操经验的团队执行。AI 辅助整理资料，团队负责判断哪些参数要回工厂核对、哪些采购问题值得做成页面、哪些动作该先做。
+## Repository Structure
 
-## 先看三份样例
+```text
+tradeos-export-audit/
+├── README.md
+├── SKILL.md
+├── prompts/
+│   └── export-audit-master-prompt.md
+├── templates/
+│   ├── questionnaire-v1.md
+│   ├── 调研数据表.md
+│   ├── 报告大纲.md
+│   └── 报告输出模板.md
+├── references/
+│   ├── 00-evidence-gate.md
+│   └── 02-research-playbook.md
+├── examples/
+│   ├── 示例报告_不锈钢支架厂_建议推进.md
+│   ├── 示例报告_宠物食品软包装厂.md
+│   └── 示例报告_不适合出海案例.md
+├── baselines/
+├── data-sources/
+├── checklists/
+├── scripts/
+│   └── check_report.py
+├── docs/
+│   ├── scope-and-limitations.md
+│   ├── scoring-framework.md
+│   ├── faq.md
+│   └── data-redaction-rule.md
+├── CONTRIBUTING.md
+├── CODE_OF_CONDUCT.md
+├── SECURITY.md
+├── DISCLAIMER.md
+└── LICENSE
+```
 
-三份样例均为虚构演示，展示报告如何在不同证据条件下给出建议。实际产品需要重新核验。
+## Who Is Behind This Project?
 
-| 客户面临的问题 | 报告怎么回答 | 先翻哪页 |
-|---|---|---|
-| 不锈钢支架厂能否现在推进首单？ | 规格、样品和试单条件已有书面证据，建议先做一笔小批量订单。 | [不锈钢支架厂 · 审计结论](examples/示例报告_不锈钢支架厂_建议推进.md#审计结论) |
-| 宠物食品软包装厂想做外贸，先打开哪个国家、注意什么？ | 先锁定袋型和起订量，再锁定候选市场；注意客户 Logo 授权和产能口径两个坑。 | [软包装厂 · 最小验证路径](examples/示例报告_宠物食品软包装厂.md#最小验证路径) |
-| 聚酯涤纶长丝厂已有出口经验，是否现在扩大试单？ | 建议暂缓投入。先核对贸易措施是否覆盖实际规格，再问潜在买家能否接受 20 吨起订。 | [涤纶长丝厂 · 审计结论](examples/示例报告_不适合出海案例.md#审计结论) |
+TradeOS is building an AI-driven export infrastructure for manufacturers.
 
-## 门控规则与参考文档
+Our product workflow connects three stages:
 
-**门控规则**（什么继续 / 什么停 / 什么能排名）见 [证据门槛与门控](references/00-evidence-gate.md)。
+**1. Export Audit**
 
-[七步执行细则](references/02-research-playbook.md) · [行业基线库](baselines/README.md) · [数据源与分级](data-sources/README.md) · [行业风险清单](checklists/) · [适用范围](docs/scope-and-limitations.md)
+Evaluate export readiness, destination-market opportunities, compliance requirements, and evidence gaps.
 
-## 产品与定价
+**2. Website Development and Optimization**
 
-TradeOS 提供英文独立站建设与改造，以及持续搜索运营。
+Build or improve a manufacturer's international website using verified product information and market-specific content.
 
-> 报告是起点。后续能否接到询盘，取决于建了哪些页面、写了什么内容，以及用什么数据复盘。
+**3. Long-Term Search Operations**
 
-诊断结束后是否继续合作由你决定。[产品](https://seotradeos.com/zh-hans/product/) · [定价](https://seotradeos.com/zh-hans/pricing/)
+Improve the discoverability and credibility of manufacturers across Google and AI-powered search experiences.
 
-## Roadmap
+Our core principle is straightforward:
 
-欢迎共建第二个原产国的最小可用基线（越南、印度或墨西哥），补齐当地资料与可复查的路线样例。也欢迎共建更多品类的**行业基线库**、免费数据源取数脚本、可配置打分卡、低数据市场判断方法、多语言问卷和报告转 PPTX 的视觉规范。现有[评分框架](docs/scoring-framework.md)已可手工使用，[证据门槛与门控](references/00-evidence-gate.md)已作为控制逻辑落地，[行业基线库](baselines/README.md)已覆盖机械/化工/电子/家具/LED/汽配/五金/塑料八大品类。
+**Facts before content. Verification before publication.**
 
-## 反馈与许可
+Learn more:
 
-试过之后，最有帮助的反馈是「原产国与目的市场组合、卡在哪一步、缺哪种证据」。可在仓库 Issues 分享这三项，公开反馈请省略客户名称、联系方式和原始报告。敏感问题按[私下反馈说明](SECURITY.md)处理。
+- [TradeOS Product](https://seotradeos.com/zh-hans/product/)
+- [TradeOS Pricing](https://seotradeos.com/zh-hans/pricing/)
+- [Free Export Consultation](https://seotradeos.com/zh-hans/book/)
 
-[贡献说明](CONTRIBUTING.md) · [行为规范](CODE_OF_CONDUCT.md) · [FAQ](docs/faq.md) · [脱敏规则](docs/data-redaction-rule.md) · [免责声明](DISCLAIMER.md) · [MIT 许可](LICENSE)
+## Partnership Opportunities
 
-当前版本 `v0.2`。
+We welcome collaboration with:
+
+- Export consultants.
+- Website development agencies.
+- International trade service providers.
+- Digital marketing and overseas operations agencies.
+
+TradeOS offers partner-oriented website development and operations capacity with volume-based pricing.
+
+[Explore the TradeOS Partnership Program](https://seotradeos.com/zh-hans/pricing/)
+
+## Contributing
+
+We welcome feedback, improvements, research contributions, and discussions from export professionals and developers.
+
+You can contribute by:
+
+- Reporting inaccurate or outdated research references.
+- Suggesting improvements to the audit methodology.
+- Adding destination-market research guidance.
+- Improving industry-specific baselines.
+- Sharing practical use cases and workflow improvements.
+
+Please read `CONTRIBUTING.md` before submitting changes.
+
+Issues and pull requests are welcome.
+
+## Disclaimer
+
+This project is provided for research, educational, and preliminary business assessment purposes.
+
+It does not constitute legal, tax, customs, certification, investment, or professional compliance advice.
+
+Users are responsible for independently verifying all critical information with relevant authorities and qualified professionals before making business decisions.
+
+TradeOS does not guarantee export eligibility, market demand, regulatory approval, or commercial results.
+
+See `DISCLAIMER.md` for additional details.
+
+## License
+
+See the `LICENSE` file for licensing terms.
+
+---
+
+**TradeOS**
+
+*Make overseas buyers able to find you, understand you, and trust you enough to inquire.*
